@@ -1,30 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  --color-bg: #f7f0f5;
-  --color-surface: #ffffff;
-  --color-surface-soft: #fff9fc;
-  --color-sidebar: #fffafd;
-  --color-primary: #d88eaf;
-  --color-primary-dark: #b9678f;
-  --color-primary-light: #f8e7ef;
-  --color-secondary: #b9addd;
-  --color-secondary-light: #f0edfa;
-  --color-text: #393447;
-  --color-text-soft: #827b8e;
-  --color-muted: #aaa3b1;
-  --color-border: #eee7ef;
-  --color-success: #8eae96;
-  --color-danger: #c87987;
+  --color-bg: #07031C;            /* Tono 4 (más oscuro) */
+  --color-surface: #160C3D;       /* Tono 3 (para tarjetas/contenedores) */
 
-  --font-main: "Nunito", "Segoe UI", sans-serif;
-  --font-mono: "DM Mono", "Consolas", monospace;
+  --color-primary: #AA5DC6;       /* Tono 7 (vibrante para contraste) */
+  --color-primary-dark: #5D2B7E;  /* Tono 6 */
+  --color-primary-light: #2D0F3F; /* Tono 5 (ideal para hovers suaves) */
+
+  --color-secondary: #504D9C;     /* Tono 1 */
+  --color-secondary-light: #463688; /* Tono 2 */
+
+  --color-text: #f4effa;          /* Blanco tintado de lila para legibilidad */
+  --color-text-soft: #b5a8cc;     /* Lavanda grisáceo */
+
+  --color-border: #2D0F3F;        /* Tono 5 */
 
   --radius-sm: 8px;
   --radius-md: 13px;
   --radius-lg: 20px;
-  --shadow-soft: 0 12px 35px rgba(76, 54, 79, 0.07);
-  --shadow-card: 0 5px 18px rgba(76, 54, 79, 0.045);
+
+  --font-main: "Nunito", "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", "Consolas", monospace;
+
+  /* --shadow-soft: 0 12px 35px rgba(76, 54, 79, 0.07); */
+  /* --shadow-card: 0 5px 18px rgba(76, 54, 79, 0.045); */
 
   --sidebar-width: 245px;
   --transition: 180ms ease;
@@ -40,12 +40,13 @@ body {
   overflow-y: hidden;
   color: var(--color-text);
   font-family: var(--font-main);
-  background: radial-gradient(circle at 90% 8%, #eee7f8 0, transparent 28%), var(--color-bg);
+  background-color: var(--color-bg);
+  /* background: radial-gradient(circle at 90% 8%, #b5a8cc 0, transparent 28%), var(--color-bg); */
 }
 
 button, input { font: inherit; }
 button { cursor: pointer; }
-button:focus-visible, input:focus-visible { outline: 3px solid #e9c2d5; outline-offset: 2px; }
+button:focus-visible, input:focus-visible { outline: 3px solid #d4116f; outline-offset: 2px; }
 
 .contenido{
   /* background-color: #8eae96; */
@@ -60,7 +61,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid #e9c2d5; outline-
 }
 
 .menu_btn button{
-  /* background-color: rebeccapurple; */
+  background-color: var(--color-secondary);
   margin: 1rem;
   border-radius: 20px;
 }
@@ -92,11 +93,17 @@ h1 {
 }
 
 .view { 
-  background-color: red;
+  /* background-color: red; */
   width: min(900px, 100%); 
-  margin: 0 auto; 
-  padding: 34px 0 30px; 
-  animation: fade-in .2s ease both; 
+  /* margin: 0 auto;  */
+  /* padding: 34px 0 30px;  */
+  animation: fade-in .2s ease both;
+  margin: 2rem;
+  padding: 2rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary-dark);
+
+
 }
 
 .view[hidden] {
@@ -126,11 +133,199 @@ h1 {
 }
 
 
+
+
+.podomoro{
+  display: flex;
+}
+
+
 .link-button { 
   padding: 4px; 
   border: 0; 
-  color: var(--color-primary-dark); 
-  background: transparent; 
-  font: 11px var(--font-main); 
+  /* color: var(--color-primary-dark);  */
+  color: var(--color-surface);
+  font: 11px var(--font-main);
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  /* color: #555555; */
+  text-decoration: none;
+  transition: color 0.2s ease; 
+}
+
+
+.reloj-circulo {
+  width: 220px;
+  height: 220px;
+  border: 3px solid #2c3e50;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background-color: #fafafa;
+}
+
+.tiempo {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #2c3e50;
+  letter-spacing: 2px;
+}
+
+/* Botón de Play dentro del círculo */
+.btn-play {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-play:hover {
+  transform: scale(1.15);
+  color: #e74c3c;
+}
+
+/* Columna derecha de botones */
+.time-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  min-width: 180px;
+  /* align-items: center; */
+  justify-content: center;
+  padding-left: 2rem;
+}
+
+.btn-accion {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  background-color: #ffffff;
+  border: 2px solid #2c3e50;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-accion:hover {
+  background-color: #2c3e50;
+  color: #ffffff;
+}
+
+/* Enlace inferior */
+
+.link-button:hover {
+  color: #e74c3c;
+  text-decoration: underline;
+}
+
+
+
+
+/* --- TOCADISCOS --- */
+.tocadiscos-marco {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  flex-shrink: 0;
+  border: 2px solid #2c3e50;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafafa;
+}
+
+.disco {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  border: 2px solid #2c3e50;
+  background: repeating-radial-gradient(
+    circle,
+    #2c3e50 0px,
+    #2c3e50 2px,
+    #3d5266 3px,
+    #2c3e50 5px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Animación de giro */
+  animation: girarDisco 6s linear infinite;
+}
+
+.etiqueta-central {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #2c3e50;
+}
+
+/* Brazo / aguja del tocadiscos */
+.brazo-tocadiscos {
+  position: absolute;
+  bottom: 18px;
+  left: 22px;
+  transform-origin: 10px 10px;
+  /* Oscilación suave simulando lectura del disco */
+  transform: rotate(-28deg);
+  animation: moverBrazo 6s ease-in-out infinite alternate;
+}
+
+.pivote {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #2c3e50;
+}
+
+.varilla {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 3px;
+  height: 95px;
+  background-color: #2c3e50;
+  transform: rotate(28deg);
+  transform-origin: top center;
+}
+
+.cabezal {
+  position: absolute;
+  top: 88px;
+  left: 48px;
+  width: 14px;
+  height: 8px;
+  border: 2px solid #2c3e50;
+  background-color: #e74c3c;
+  transform: rotate(55deg);
+}
+
+@keyframes girarDisco {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes moverBrazo {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(-10deg);
+  }
 }
 
