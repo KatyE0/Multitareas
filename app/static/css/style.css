@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --color-bg: #f7f0f5;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fff9fc;
+  --color-sidebar: #fffafd;
+  --color-primary: #d88eaf;
+  --color-primary-dark: #b9678f;
+  --color-primary-light: #f8e7ef;
+  --color-secondary: #b9addd;
+  --color-secondary-light: #f0edfa;
+  --color-text: #393447;
+  --color-text-soft: #827b8e;
+  --color-muted: #aaa3b1;
+  --color-border: #eee7ef;
+  --color-success: #8eae96;
+  --color-danger: #c87987;
+
+  --font-main: "Nunito", "Segoe UI", sans-serif;
+  --font-mono: "DM Mono", "Consolas", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 13px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 12px 35px rgba(76, 54, 79, 0.07);
+  --shadow-card: 0 5px 18px rgba(76, 54, 79, 0.045);
+
+  --sidebar-width: 245px;
+  --transition: 180ms ease;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  /* background-color: red; */
+  margin: 0; 
+  min-height: 100vh; 
+  /* height: 100%; */
+  overflow-y: hidden;
+  color: var(--color-text);
+  font-family: var(--font-main);
+  background: radial-gradient(circle at 90% 8%, #eee7f8 0, transparent 28%), var(--color-bg);
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 3px solid #e9c2d5; outline-offset: 2px; }
+
+.contenido{
+  /* background-color: #8eae96; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center; */
+  justify-content: space-around;
+  width: 100vw;
+  height: 100vh;
+
+}
+
+.menu_btn button{
+  /* background-color: rebeccapurple; */
+  margin: 1rem;
+  border-radius: 20px;
+}
+
+.nav-button:hover { 
+  color: var(--color-primary-dark); 
+  background: var(--color-surface-soft); 
+}
+
+.nav-button.active { 
+  color: var(--color-primary-dark); 
+  border-color: #f1dce7; 
+  background: var(--color-primary-light); 
+}
+
+
+
+.nav-icon svg{
+  width: 65px;
+  height: 65px;
+  margin: .5rem;
+}
+
+
+h1 { 
+  margin: 0; 
+  font-size: 25px; 
+  letter-spacing: -.04em; 
+}
+
+.view { 
+  background-color: red;
+  width: min(900px, 100%); 
+  margin: 0 auto; 
+  padding: 34px 0 30px; 
+  animation: fade-in .2s ease both; 
+}
+
+.view[hidden] {
+  display: none !important; 
+}
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+
+.button { 
+  border: 0; 
+  border-radius: 9px; 
+  padding: 10px 15px; 
+  font-size: 11px; 
+  font-weight: 900; 
+  transition: var(--transition); 
+}
+
+.button:hover {
+  transform: translateY(-1px); 
+}
+
+.button-primary { 
+  color: white; 
+  background: linear-gradient(130deg, var(--color-primary), var(--color-secondary)); 
+  box-shadow: 0 4px 12px #e9dce9; 
+}
+
+
+.link-button { 
+  padding: 4px; 
+  border: 0; 
+  color: var(--color-primary-dark); 
+  background: transparent; 
+  font: 11px var(--font-main); 
+}
+
