@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7edf3">
 
-  <title>Document</title>
+  <title>ORGANIZADOR</title>
+
+  <link rel="shortcut icon" href="{{ url_for('static', filename='assets/icono.ico') }}" type="image/x-icon">
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
 
   <!--<link rel="stylesheet" href="..\static\css\style.css">-->
   
@@ -137,6 +140,8 @@
         <section class="view active podomoro" id="view-pomodoro" hidden>
             <div class="reloj-circulo">
                 <span class="tiempo">25:00</span>
+
+                <!--<button class="btn-repetir" aria-label="Iniciar temporizador">↺</button>-->
                 
             </div>
 
@@ -161,34 +166,25 @@
         </section>
 
         <!-- Musica -->
-        <section class="view music" id="view-music" hidden>
-            <div>
-                <h2>Tocadiscos animacion :3</h2>
-                <!-- Lado izquierdo: Tocadiscos animado -->
-                <!--<div class="tocadiscos-marco">
-                    <div class="disco">
-                    <div class="etiqueta-central"></div>
-                </div> -->
-                <!-- Brazo / aguja del tocadiscos -->
-                 <!--                <div class="brazo-tocadiscos">
-                    <div class="pivote"></div>
-                    <div class="varilla"></div>
-                    <div class="cabezal"></div>
+        <section class="view" id="view-music" hidden>
+            <h2>Musica para estudiar/trabajar como un filósofo medieval que tiene la verdad revelada por la gracia divina :D</h2>
+            <section class="music">
+                <div class="gif-marco">
+                    <!--<h2>Tocadiscos animacion :3</h2> -->
+                    <img src="{{ url_for('static', filename='assets/tocadiscos.gif') }}" alt="Animación del reproductor" class="gif-reproductor">
                 </div>
-                -->
 
-            </div>
+                <div>
+                    <h2 class="music-titulo">Titulo</h2>
+                    <audio id="reproductor-audio" src=""></audio>
+                    <div class="btn">
+                        <button type="button" class="btn-accion" >|◀</button>
+                        <button type="button" class="btn-accion" >▶</button>
+                        <button type="button" class="btn-accion" >▶|</button>
 
-            <div>
-                <h2 class="music-titulo">Titulo</h2>
-                <div class="btn">
-                    <button type="button" class="btn-accion" >||<</button>
-                    <button type="button" class="btn-accion" >>/||</button>
-                    <button type="button" class="btn-accion" >>||</button>
-
+                    </div>
                 </div>
-            </div>
-
+            </section>
         </section>   
          
     </main>

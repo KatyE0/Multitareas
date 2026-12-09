@@ -1,10 +1,6 @@
- // Navegación SPA: se muestra una sección a la vez.
 
-// El temporizador se ejecuta en este archivo, fuera de las vistas,
+//--------------------  Nevagacion -------------------- 
 
-// así que cambiar de sección NO lo pausa ni lo reinicia.
-
-//Nevagacion 
 const navButtons = document.querySelectorAll(".nav-button");
 const views = document.querySelectorAll(".view");
 const pageTitle = document.getElementById("page-title");
@@ -18,24 +14,24 @@ const viewTitles = {
 
 navButtons.forEach(button => {
   button.addEventListener("click", () => {
+
     const selectedView = button.dataset.view;
+    //Activar
     navButtons.forEach(item => item.classList.toggle("active", item === button));
+
     views.forEach(view => {
       const isSelected = view.id === `view-${selectedView}`;
       view.hidden = !isSelected;
       view.classList.toggle("active", isSelected);
     });
+
     pageTitle.textContent = viewTitles[selectedView];
   });
 });
 
 
 
-// -------------------- POMODORO --------------------
-
-// ======================================
-// POMODORO
-// ======================================
+// -------------------- Podomoro --------------------
 
 document.addEventListener("DOMContentLoaded", () => {
 
