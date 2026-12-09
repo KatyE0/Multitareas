@@ -64,13 +64,9 @@ AUDIO_EXTENSIONS = {".mp3"}
 
 
 def get_music_library():
-    """
-    Busca automáticamente los archivos de audio
-    disponibles en la carpeta static/audio.
-    """
-
+    #Bucar archivos
     AUDIO_FOLDER.mkdir(parents=True, exist_ok=True)
-
+    #guardarlos
     songs = []
 
     for file in AUDIO_FOLDER.iterdir():

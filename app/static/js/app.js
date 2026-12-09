@@ -241,12 +241,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // °°°°°°°°°°°°°°°°°°°  MUsica °°°°°°°°°°°°°°°°°°° 
 
+const audioPlayer = document.querySelector("#audio-player");
 
 const musicSection = document.querySelector("#view-music");
 
 if (musicSection) {
 
-    const audioPlayer = document.querySelector("#audio-player");
     const musicTitle = document.querySelector(".music-titulo");
 
     const playButton = document.querySelector("#play-pause");
@@ -389,4 +389,22 @@ if (musicSection) {
 
     // Inicializar reproductor
     loadMusic();
+}
+
+// control de volumen
+
+const panelVolumen = document.querySelector("#panel-volumen");
+const controlVolumen = document.querySelector("#volumen-musica");
+
+// Modificar volumen
+
+if (controlVolumen && audioPlayer) {
+
+    controlVolumen.addEventListener("input", () => {
+        const volumen = controlVolumen.value;
+
+        audioPlayer.volume = volumen / 100;
+    });
+
+    audioPlayer.volume = 0.7;
 }
