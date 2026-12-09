@@ -198,3 +198,158 @@ document.addEventListener("DOMContentLoaded", () => {
 //   musicToggle.textContent = "▶";
 //   musicStatus.textContent = "EN PAUSA";
 // });
+
+// MUSICA :3
+
+// ----------------------------------
+// REPRODUCTOR DE MÚSICA
+// ----------------------------------
+
+const musicSection = document.querySelector("#view-music");
+
+if (musicSection) {
+
+    const audioPlayer = document.querySelector("#audio-player");
+    const musicTitle = document.querySelector(".music-titulo");
+
+    const playButton = document.querySelector("#play-pause");
+    const nextButton = document.querySelector("#next-track");
+    const previousButton = document.querySelector("#prev-track");
+
+    let songs = [];
+    let currentIndex = 0;
+
+    // Cargar biblioteca musical desde Flask
+    async function loadMusic() {
+
+        try {
+            const response = await fetch("/api/music");
+
+            if (!response.ok) {
+                throw new Error("No se pudo cargar la biblioteca");
+            }
+
+            const data = await response.json();
+
+            songs = data.songs;
+
+            if (songs.length === 0) {
+                musicTitle.textContent = "No hay canciones disponibles";
+                return;
+            }
+
+            currentIndex = 0;
+            loadSong(currentIndex);
+
+        } catch (error) {
+            console.error("Error al cargar música:", error);
+            musicTitle.textContent = "Error al cargar la música";
+        }
+    }
+
+    // Cargar una canción
+    function loadSong(index) {
+
+        if (!songs.length) return;
+
+        currentIndex = index;
+
+        const song = songs[currentIndex];
+
+        audioPlayer.src = song.url;
+        musicTitle.textContent = song.title;
+
+        playButton.textContent = "▶";
+    }
+
+    // Reproducir o pausar
+    async function togglePlayback() {
+
+        if (!songs.length) return;
+
+        if (audioPlayer.paused) {
+
+            try {
+                await audioPlayer.play();
+                playButton.textContent = "Ⅱ";
+
+            } catch (error) {
+                console.error("No se pudo reproducir el audio:", error);
+            }
+
+        } else {
+
+            audioPlayer.pause();
+            playButton.textContent = "▶";
+        }
+    }
+
+    // Cambiar canción
+    async function changeSong(direction) {
+
+        if (!songs.length) return;
+
+        try {
+
+            const response = await fetch("/api/music/navigate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    direction: direction,
+                    current_index: currentIndex
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("No se pudo cambiar la canción");
+            }
+
+            const data = await response.json();
+
+            const wasPlaying = !audioPlayer.paused;
+
+            currentIndex = data.index;
+
+            loadSong(currentIndex);
+
+            // Si ya estaba reproduciendo, continúa con la siguiente
+            if (wasPlaying) {
+                await audioPlayer.play();
+                playButton.textContent = "Ⅱ";
+            }
+
+        } catch (error) {
+            console.error("Error al cambiar canción:", error);
+        }
+    }
+
+    // Eventos de los botones
+    playButton.addEventListener("click", togglePlayback);
+
+    nextButton.addEventListener("click", () => {
+        changeSong("next");
+    });
+
+    previousButton.addEventListener("click", () => {
+        changeSong("previous");
+    });
+
+    // Cuando termina una canción, reproduce la siguiente
+    audioPlayer.addEventListener("ended", () => {
+        changeSong("next");
+    });
+
+    // Actualizar el botón si el audio se pausa o reproduce
+    audioPlayer.addEventListener("pause", () => {
+        playButton.textContent = "▶";
+    });
+
+    audioPlayer.addEventListener("play", () => {
+        playButton.textContent = "Ⅱ";
+    });
+
+    // Inicializar reproductor
+    loadMusic();
+}

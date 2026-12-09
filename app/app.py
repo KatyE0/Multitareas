@@ -1,4 +1,4 @@
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, url_for
 import sqlite3
 from pathlib import Path
 
@@ -9,6 +9,7 @@ from math import ceil
 
 app = Flask(__name__)
 DB_PATH = Path(__file__).with_name("organizador.db")
+
 #Podomoro inicial
 POMODORO_MODES = {
     "focus": 25,
@@ -48,7 +49,95 @@ def cuenta_atras():
         "mode": pomodoro["mode"]
     }
         
-    
+
+# Reproductor de musica
+AUDIO_FOLDER = Path(app.static_folder) / "audio"
+
+AUDIO_EXTENSIONS = {".mp3"}
+
+
+def get_music_library():
+    """
+    Busca automáticamente los archivos de audio
+    disponibles en la carpeta static/audio.
+    """
+
+    AUDIO_FOLDER.mkdir(parents=True, exist_ok=True)
+
+    songs = []
+
+    for file in AUDIO_FOLDER.iterdir():
+
+        if file.is_file() and file.suffix.lower() in AUDIO_EXTENSIONS:
+
+            songs.append({
+                "title": file.stem,
+                "filename": file.name,
+                "url": url_for(
+                    "static",
+                    filename=f"audio/{file.name}"
+                )
+            })
+
+    # Orden alfabético
+    songs.sort(key=lambda song: song["title"].lower())
+
+    return songs
+
+
+@app.get("/api/music")
+def music_library():
+
+    songs = get_music_library()
+
+    return jsonify({
+        "songs": songs,
+        "total": len(songs)
+    })
+
+
+@app.post("/api/music/navigate")
+def music_navigate():
+
+    data = request.get_json(silent=True) or {}
+
+    direction = data.get("direction")
+    current_index = data.get("current_index", 0)
+
+    songs = get_music_library()
+
+    if not songs:
+        return jsonify({
+            "error": "No hay canciones disponibles."
+        }), 404
+
+    if direction not in ("next", "previous"):
+        return jsonify({
+            "error": "Dirección no válida."
+        }), 400
+
+    try:
+        current_index = int(current_index)
+    except (ValueError, TypeError):
+        return jsonify({
+            "error": "Índice de canción no válido."
+        }), 400
+
+    # Si el índice está fuera de rango, comenzamos desde la primera
+    if not 0 <= current_index < len(songs):
+        current_index = 0
+
+    if direction == "next":
+        new_index = (current_index + 1) % len(songs)
+
+    else:
+        new_index = (current_index - 1) % len(songs)
+
+    return jsonify({
+        "index": new_index,
+        "song": songs[new_index]
+    })
+
 
 #Conexion con flash
 
