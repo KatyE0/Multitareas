@@ -136,16 +136,15 @@
         <!-- Temporizador -->
         <section class="view active podomoro" id="view-pomodoro" hidden>
             <div class="reloj-circulo">
-                <span class="tiempo">15:00</span>
-                <button class="btn-play" aria-label="Iniciar temporizador">
-                    &#9654; <!-- Ícono de triángulo (Play) -->
-                </button>
+                <span class="tiempo">25:00</span>
+                
             </div>
 
             <div class="time-btns">
-                <button type="button btn-accion">Editar</button>
-                <button type="button btn-accion">Desacanso</button>
-                <a href="#" class="link-button" target="_blank" rel="noopener noreferrer">¿Qué es un podomoro?</a>
+                <button type="button" class="btn-accion" >Inicio/Pausa</button>
+                <button type="button" class="btn-accion" >Desacanso corto</button>
+                <button type="button" class="btn-accion" >Desacanso largo</button>
+                <a href="https://iep.edu.es/que-es-el-metodo-pomodoro/" target="_blank" class="link-button" target="_blank" rel="noopener noreferrer">¿Qué es un podomoro?</a>
             </div>
         </section>
 
@@ -162,27 +161,31 @@
         </section>
 
         <!-- Musica -->
-        <section class="view" id="view-music" hidden>
+        <section class="view music" id="view-music" hidden>
             <div>
+                <h2>Tocadiscos animacion :3</h2>
                 <!-- Lado izquierdo: Tocadiscos animado -->
-                <div class="tocadiscos-marco">
+                <!--<div class="tocadiscos-marco">
                     <div class="disco">
                     <div class="etiqueta-central"></div>
-                </div>
+                </div> -->
                 <!-- Brazo / aguja del tocadiscos -->
-                <div class="brazo-tocadiscos">
+                 <!--                <div class="brazo-tocadiscos">
                     <div class="pivote"></div>
                     <div class="varilla"></div>
                     <div class="cabezal"></div>
                 </div>
+                -->
+
             </div>
 
             <div>
-                <p>Titulo</p>
+                <h2 class="music-titulo">Titulo</h2>
                 <div class="btn">
-                    <a href="">atras</a>
-                    <a href="">play</a>
-                    <a href="">adelante</a>
+                    <button type="button" class="btn-accion" >||<</button>
+                    <button type="button" class="btn-accion" >>/||</button>
+                    <button type="button" class="btn-accion" >>||</button>
+
                 </div>
             </div>
 

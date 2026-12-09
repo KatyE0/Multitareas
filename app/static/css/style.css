@@ -169,7 +169,7 @@ h1 {
 }
 
 .tiempo {
-  font-size: 3rem;
+  font-size: 4.5rem;
   font-weight: 700;
   color: #2c3e50;
   letter-spacing: 2px;
@@ -220,6 +220,9 @@ h1 {
 }
 
 /* Enlace inferior */
+.link-button{
+  color: white
+}
 
 .link-button:hover {
   color: #e74c3c;
@@ -329,3 +332,24 @@ h1 {
   }
 }
 
+.music{
+  /* background-color: red; */
+  display: flex;
+  justify-content: space-between;
+}
+
+.music-titulo{
+  text-align: center;
+}
+
+.music div{
+  background-color: var(--color-primary-light);
+  padding: 1rem;
+  margin: .5rem;
+  border-radius: var(--radius-lg);
+}
+
+.btn-accion.selected {
+    background-color: var(--color-primary);
+    color: white;
+}
