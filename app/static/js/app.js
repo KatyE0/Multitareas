@@ -33,6 +33,19 @@ navButtons.forEach(button => {
 
 // °°°°°°°°°°°°°°°°°°°  Podomoro °°°°°°°°°°°°°°°°°°° 
 
+let temporizadorAnteriorActivo = false;
+let modoAnterior = "focus";
+
+// inicializar alarma
+const alarmaPomodoro = new Audio("/static/assets/alarma.mp3");
+function sonarAlarma() {
+    alarmaPomodoro.currentTime = 0;
+
+    alarmaPomodoro.play().catch(error => {
+        console.error("No se pudo reproducir la alarma:", error);
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const reloj_pantalla = document.querySelector("#view-pomodoro .tiempo");
@@ -86,6 +99,15 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const data = await response.json();
+
+            // Detectar cuando termina el temporizador
+            if (temporizadorAnteriorActivo && !data.activo && data.restante === 0) {
+                sonarAlarma();
+            }
+
+            // Actualizar el estado anterior
+            temporizadorAnteriorActivo = data.activo;
+            modoAnterior = data.modo;
 
             actualizarReloj(data);
 
@@ -206,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Error al reiniciar el Pomodoro:", error);
       }
 
-    });
+    }); 
 
     // Consultar el estado cada segundo
     getTiempoEstado();
