@@ -11,7 +11,6 @@
 
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   
-
   <!--<link rel="stylesheet" href="..\static\css\style.css">-->
   
 </head>
@@ -139,14 +138,13 @@
         <!-- Temporizador -->
         <section class="view active podomoro" id="view-pomodoro" hidden>
             <div class="reloj-circulo">
-                <span class="tiempo">25:00</span>
-
-                <!--<button class="btn-repetir" aria-label="Iniciar temporizador">↺</button>-->
-                
+                <span class="tiempo">25:00</span> 
+                <button type="button" class="btn-reset" id="reset-pomodoro" title="Reiniciar temporizador">↻</button>               
             </div>
 
             <div class="time-btns">
                 <button type="button" class="btn-accion" >Inicio/Pausa</button>
+                <button type="button" class="btn-accion">Pomodoro (25 min)</button>
                 <button type="button" class="btn-accion" >Desacanso corto</button>
                 <button type="button" class="btn-accion" >Desacanso largo</button>
                 <a href="https://iep.edu.es/que-es-el-metodo-pomodoro/" target="_blank" class="link-button" target="_blank" rel="noopener noreferrer">¿Qué es un podomoro?</a>
@@ -191,8 +189,7 @@
 </div>
 
   <!--<script src="..\static\js\app.js"></script>-->
- 
- 
+  
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 </body>
 </html>

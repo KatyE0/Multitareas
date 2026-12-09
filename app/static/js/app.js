@@ -1,5 +1,5 @@
 
-//--------------------  Nevagacion -------------------- 
+// °°°°°°°°°°°°°°°°°°°  Nevagacion °°°°°°°°°°°°°°°°°°°
 
 const navButtons = document.querySelectorAll(".nav-button");
 const views = document.querySelectorAll(".view");
@@ -31,64 +31,63 @@ navButtons.forEach(button => {
 
 
 
-// -------------------- Podomoro --------------------
+// °°°°°°°°°°°°°°°°°°°  Podomoro °°°°°°°°°°°°°°°°°°° 
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const timerDisplay = document.querySelector("#view-pomodoro .tiempo");
+    const reloj_pantalla = document.querySelector("#view-pomodoro .tiempo");
 
-    const timerButtons = document.querySelectorAll(
-        "#view-pomodoro .btn-accion"
-    );
+    const control_tiempo_btn = document.querySelectorAll("#view-pomodoro .btn-accion");
 
-    const toggleButton = timerButtons[0];
-    const shortBreakButton = timerButtons[1];
-    const longBreakButton = timerButtons[2];
+    const resetButton = document.querySelector("#reset-pomodoro");
 
-    // Formatear segundos a MM:SS
-    function formatTime(seconds) {
+    // Asiganr cada boton con su valor
+    const control_btn = control_tiempo_btn[0];
+    const podomoro_btn = control_tiempo_btn[1];
+    const desc_corto_btn = control_tiempo_btn[2];
+    const desc_largo_btn = control_tiempo_btn[3];
 
-        const minutes = Math.floor(seconds / 60);
-        const remainingSeconds = seconds % 60;
+    // Pasae segundos a MM:SS
+    function Cambio(segundos) {
 
-        return `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
+        const minutos = Math.floor(segundos / 60);
+        const segundos_faltantes = segundos % 60;
+
+        return `${String(minutos).padStart(2, "0")}:${String(segundos_faltantes).padStart(2, "0")}`;
     }
 
     // Actualizar interfaz
-    function updateInterface(data) {
+    function actualizarReloj(data) {
 
-        timerDisplay.textContent = formatTime(data.remaining);
+      //Actualizar pantalla
+      reloj_pantalla.textContent = Cambio(data.restante);
 
-        toggleButton.textContent = data.running
-            ? "Pausar"
-            : "Iniciar";
+      control_btn.textContent = data.activo
+          ? "Pausar"
+          : "Iniciar";
 
-        // Marcar modalidad seleccionada
-        shortBreakButton.classList.toggle(
-            "selected",
-            data.mode === "short"
-        );
 
-        longBreakButton.classList.toggle(
-            "selected",
-            data.mode === "long"
-        );
+      //Marcar el que se este usando
+      podomoro_btn.classList.toggle("selected", data.modo === "focus");
+
+      desc_corto_btn.classList.toggle("selected", data.modo === "short");
+
+      desc_largo_btn.classList.toggle("selected",data.modo === "long");
     }
 
     // Consultar estado al servidor
-    async function getTimerState() {
-
+    async function getTiempoEstado() {
         try {
-
             const response = await fetch("/api/pomodoro");
 
             if (!response.ok) {
                 throw new Error("Error al consultar el temporizador");
+                alert("Error al consultar el temporizador");
             }
 
             const data = await response.json();
 
-            updateInterface(data);
+            actualizarReloj(data);
 
         } catch (error) {
             console.error(error);
@@ -96,42 +95,69 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Iniciar o pausar
-    toggleButton.addEventListener("click", async () => {
+    control_btn.addEventListener("click", async () => {
 
         try {
 
-            const response = await fetch("/api/pomodoro/toggle", {
+            const response = await fetch("/api/pomodoro/control", {
                 method: "POST"
             });
 
             const data = await response.json();
 
-            updateInterface(data);
+            actualizarReloj(data);
 
         } catch (error) {
             console.error("Error al iniciar el Pomodoro:", error);
+            alert("Error al iniciar el Pomodoro");
+
         }
 
     });
 
-    // Seleccionar descanso corto
-    shortBreakButton.addEventListener("click", async () => {
+    //Concetracion
+        podomoro_btn.addEventListener("click", async () => {
 
         try {
 
-            const response = await fetch("/api/pomodoro/mode", {
+            const response = await fetch("/api/pomodoro/modo", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    mode: "short"
+                    modo: "focus"
                 })
             });
 
             const data = await response.json();
 
-            updateInterface(data);
+            actualizarReloj(data);
+
+        } catch (error) {
+            console.error(error);
+        }
+
+    });
+
+    // descansos
+    desc_corto_btn.addEventListener("click", async () => {
+
+        try {
+
+            const response = await fetch("/api/pomodoro/modo", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    modo: "short"
+                })
+            });
+
+            const data = await response.json();
+
+            actualizarReloj(data);
 
         } catch (error) {
             console.error(error);
@@ -140,70 +166,59 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Seleccionar descanso largo
-    longBreakButton.addEventListener("click", async () => {
+    desc_largo_btn.addEventListener("click", async () => {
 
         try {
 
-            const response = await fetch("/api/pomodoro/mode", {
+            const response = await fetch("/api/pomodoro/modo", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    mode: "long"
+                    modo: "long"
                 })
             });
 
             const data = await response.json();
 
-            updateInterface(data);
+            actualizarReloj(data);
 
         } catch (error) {
             console.error(error);
         }
 
     });
+    // Reiniciar temporizador
+    resetButton.addEventListener("click", async () => {
+
+      try {
+
+        const response = await fetch("/api/pomodoro/reset", {
+            method: "POST"
+        });
+
+        const data = await response.json();
+
+        actualizarReloj(data);
+
+      } catch (error) {
+        console.error("Error al reiniciar el Pomodoro:", error);
+      }
+
+    });
 
     // Consultar el estado cada segundo
-    getTimerState();
+    getTiempoEstado();
 
-    setInterval(getTimerState, 1000);
+    setInterval(getTiempoEstado, 1000);
 
 });
 
 
 
-// -------------------- MÚSICA LOCAL --------------------
-// const audio = document.getElementById("lofi-audio");
-// const musicToggle = document.getElementById("music-toggle");
-// const musicStatus = document.getElementById("music-status");
-// musicToggle.addEventListener("click", async () => {
-//   if (audio.paused) {
-//     try {
-//       await audio.play();
-//       musicToggle.textContent = "Ⅱ";
-//       musicToggle.setAttribute("aria-label", "Pausar");
-//       musicStatus.textContent = "REPRODUCIENDO";
-//     } catch {
-//       musicStatus.textContent = "AGREGA static/audio/lofi.mp3";
-//     }
-//   } else {
-//     audio.pause();
-//     musicToggle.textContent = "▶";
-//     musicToggle.setAttribute("aria-label", "Reproducir");
-//     musicStatus.textContent = "EN PAUSA";
-//   }
-// });
-// audio.addEventListener("ended", () => {
-//   musicToggle.textContent = "▶";
-//   musicStatus.textContent = "EN PAUSA";
-// });
+// °°°°°°°°°°°°°°°°°°°  MUsica °°°°°°°°°°°°°°°°°°° 
 
-// MUSICA :3
-
-// ----------------------------------
-// REPRODUCTOR DE MÚSICA
-// ----------------------------------
 
 const musicSection = document.querySelector("#view-music");
 

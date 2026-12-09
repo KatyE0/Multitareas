@@ -1,30 +1,28 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Orbitron:wght@400..900&display=swap');
 
 :root {
-  --color-bg: #07031C;            /* Tono 4 (más oscuro) */
-  --color-surface: #160C3D;       /* Tono 3 (para tarjetas/contenedores) */
+  --color-bg: #07031C;  
+  --color-surface: #160C3D;  
 
-  --color-primary: #AA5DC6;       /* Tono 7 (vibrante para contraste) */
-  --color-primary-dark: #5D2B7E;  /* Tono 6 */
-  --color-primary-light: #2D0F3F; /* Tono 5 (ideal para hovers suaves) */
+  --color-primary: #AA5DC6;      
+  --color-primary-dark: #5D2B7E; 
+  --color-primary-light: #2D0F3F;
 
-  --color-secondary: #504D9C;     /* Tono 1 */
-  --color-secondary-light: #463688; /* Tono 2 */
+  --color-secondary: #504D9C;
+  --color-secondary-light: #463688;
 
-  --color-text: #f4effa;          /* Blanco tintado de lila para legibilidad */
-  --color-text-soft: #b5a8cc;     /* Lavanda grisáceo */
-
-  --color-border: #2D0F3F;        /* Tono 5 */
+  --color-text: #f4effa; 
+  --color-text-soft: #b5a8cc; 
+  --color-border: #2D0F3F;       
 
   --radius-sm: 8px;
-  --radius-md: 13px;
+  /* --radius-md: 13px; */
   --radius-lg: 20px;
 
-  --font-main: "Nunito", "Segoe UI", sans-serif;
-  --font-mono: "DM Mono", "Consolas", monospace;
+  --font-main: "Orbitron", "Segoe UI", sans-serif;
+  --font-mono: "Open Sans", "Consolas", monospace;
 
-  /* --shadow-soft: 0 12px 35px rgba(76, 54, 79, 0.07); */
-  /* --shadow-card: 0 5px 18px rgba(76, 54, 79, 0.045); */
 
   --sidebar-width: 245px;
   --transition: 180ms ease;
@@ -49,9 +47,18 @@ body {
   background-repeat: no-repeat;
 }
 
+/* ///////////////////////////////////////////////////////// */
+/* ----------- Estilos generales ------------------ */
+
 button, input { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 3px solid #d4116f; outline-offset: 2px; }
+
+h1 { 
+  margin: 0; 
+  font-size: 25px; 
+  letter-spacing: -.04em; 
+}
 
 .contenido{
   background-color: #07031cd3;
@@ -66,52 +73,16 @@ button:focus-visible, input:focus-visible { outline: 3px solid #d4116f; outline-
   border: 1px solid rgba(170, 93, 198, 0.35);
   box-shadow: 0 8px 24px rgba(7, 3, 28, 0.35);
   
-
-}
-
-.menu_btn button{
-  background-color: var(--color-secondary);
-  margin: 1rem;
-  border-radius: 20px;
-}
-
-.nav-button:hover { 
-  color: var(--color-primary-dark); 
-  background: var(--color-surface-soft); 
-}
-
-.nav-button.active { 
-  color: var(--color-primary-dark); 
-  border-color: #f1dce7; 
-  background: var(--color-primary-light); 
-}
-
-
-
-.nav-icon svg{
-  width: 65px;
-  height: 65px;
-  margin: .5rem;
-}
-
-
-h1 { 
-  margin: 0; 
-  font-size: 25px; 
-  letter-spacing: -.04em; 
 }
 
 .view { 
-  /* background-color: red; */
   /* width: min(900px, 100%);  */
-  /* margin: 0 auto;  */
-  /* padding: 34px 0 30px;  */
+  padding: 30px 0 30px; 
   animation: fade-in .2s ease both;
   margin: 2rem;
   padding: 2rem;
   border-radius: var(--radius-sm);
   background-color: var(--color-primary-dark);
-
 
 }
 
@@ -141,76 +112,6 @@ h1 {
   box-shadow: 0 4px 12px #e9dce9; 
 }
 
-
-
-
-.podomoro{
-  display: flex;
-}
-
-
-.link-button { 
-  padding: 4px; 
-  border: 0; 
-  /* color: var(--color-primary-dark);  */
-  color: var(--color-surface);
-  font: 11px var(--font-main);
-  margin-top: 8px;
-  text-align: center;
-  font-size: 0.95rem;
-  /* color: #555555; */
-  text-decoration: none;
-  transition: color 0.2s ease; 
-}
-
-
-.reloj-circulo {
-  width: 220px;
-  height: 220px;
-  border: 3px solid #2c3e50;
-  border-radius: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  background-color: #fafafa;
-}
-
-.tiempo {
-  font-size: 4.5rem;
-  font-weight: 700;
-  color: #2c3e50;
-  letter-spacing: 2px;
-}
-
-/* Botón de volver a enpezar dentro del círculo */
-.btn-repetir {
-  background: none;
-  border: none;
-  font-size: 2rem;
-  color: #2c3e50;
-  cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.btn-play:hover {
-  transform: scale(1.15);
-  color: #e74c3c;
-}
-
-/* Columna derecha de botones */
-.time-btns {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 18px;
-  min-width: 180px;
-  /* align-items: center; */
-  justify-content: center;
-  padding-left: 2rem;
-}
-
 .btn-accion {
   padding: 12px 24px;
   font-size: 1.1rem;
@@ -228,29 +129,121 @@ h1 {
   color: #ffffff;
 }
 
-/* Enlace inferior */
-.link-button{
-  color: white
+.btn-accion.selected {
+    background-color: var(--color-primary);
+    color: white;
 }
+
+
+
+/* ///////////////////////////////////////////////////////// */
+
+
+/* °°°°°°°°°°°° Estilos nevagacion °°°°°°°°°°°° */
+
+.menu_btn button{
+  background-color: var(--color-secondary);
+  margin: 1rem;
+  border-radius: 20px;
+}
+
+.nav-button:hover { 
+  color: var(--color-primary-dark); 
+  background: var(--color-surface-soft); 
+}
+
+.nav-button.active { 
+  color: var(--color-primary-dark); 
+  border-color: #f1dce7; 
+  background: var(--color-primary-light); 
+}
+
+.nav-icon svg{
+  width: 65px;
+  height: 65px;
+  margin: .5rem;
+}
+
+
+
+/* °°°°°°°°°°°° Estilos Podomoro °°°°°°°°°°°° */
+
+.podomoro{
+  display: flex;
+}
+
+.link-button { 
+  padding: 4px; 
+  border: 0; 
+  color: white;
+  font: 11px var(--font-main);
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: color 0.2s ease; 
+}
+
+
+.reloj-circulo {
+  width: 220px;
+  height: 220px;
+  border: 3px solid #2c3e50;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background-color: #fafafa;
+
+}
+
+.tiempo {
+  font-size: 3.5rem;
+  font-weight: 600;
+  color: #2c3e50;
+  letter-spacing: 1px;
+}
+
+/* control Botones */
+
+.time-btns {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0px;
+  min-width: 180px;
+  justify-content: center;
+  padding-left: 2rem;
+}
+
 
 .link-button:hover {
   color: #e74c3c;
   text-decoration: underline;
 }
+.btn-reset {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: #2c3e50;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.btn-reset:hover {
+  transform: scale(1.15);
+  color: #e74c3c;
+}
 
 
-
-
-
-
+/* °°°°°°°°°°°° Estilos Reproductor musica °°°°°°°°°°°° */
 
 .music{
-  /* background-color: red; */
   display: flex;
-  /* justify-content: space-between; */
   justify-content: center;
   align-items: center;
-
 }
 
 .music-titulo{
@@ -264,10 +257,6 @@ h1 {
   border-radius: var(--radius-lg);
 }
 
-.btn-accion.selected {
-    background-color: var(--color-primary);
-    color: white;
-}
 
 .gif-marco {
   width: auto;
