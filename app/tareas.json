@@ -1,0 +1,18 @@
+[
+    {
+        "id": 1,
+        "titulo": "Clima",
+        "descripcion": "",
+        "prioridad": "Alta",
+        "completada": false,
+        "fecha_creacion": "2026-12-09 10:30"
+    },
+    {
+        "id": 2,
+        "titulo": "lalala",
+        "descripcion": "",
+        "prioridad": "Alta",
+        "completada": false,
+        "fecha_creacion": "2026-12-09 10:30"
+    }
+]

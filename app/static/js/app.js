@@ -12,7 +12,7 @@ const viewTitles = {
   music: "Música"
 };
 
-navButtons.forEach(button => {
+navButtons.forEach(button => {+
   button.addEventListener("click", () => {
 
     const selectedView = button.dataset.view;
@@ -408,3 +408,168 @@ if (controlVolumen && audioPlayer) {
 
     audioPlayer.volume = 0.7;
 }
+
+
+// Js para lista de tareas
+
+const API_URL = "/api/tareas";
+
+const listaEl = document.querySelector(".todo-list");
+const inputEl = document.querySelector(".todo-input");
+const prioridadEl = document.querySelector(".todo-priority");
+const addBtnEl = document.querySelector(".todo-add-btn");
+const badgeEl = document.querySelector(".task-badge");
+
+function obtenerClasePrioridad(prioridad) {
+    const valor = (prioridad || "").toLowerCase();
+    if (valor === "alta" || valor === "urgente" || valor === "prioridad") {
+        return "tag-urgent";
+    }
+    if (valor === "baja" || valor === "personal" || valor === "salud") {
+        return "tag-personal";
+    }
+    return "tag-work";
+}
+
+function estaCompletada(tarea) {
+    // Ajusta si tu diccionario usa otro campo, por ejemplo: tarea.estado === "completada"
+    return Boolean(tarea.completada ?? tarea.estado ?? false);
+}
+
+function actualizarContador(tareas) {
+    const pendientes = tareas.filter((t) => !estaCompletada(t)).length;
+    badgeEl.textContent = `${pendientes} ${pendientes === 1 ? "pendiente" : "pendientes"}`;
+}
+
+function crearElementoTarea(tarea) {
+    const li = document.createElement("li");
+    li.className = "todo-item";
+
+    const checkboxId = `task-${tarea.id}`;
+    const completada = estaCompletada(tarea);
+    const titulo = tarea.titulo ?? tarea.texto ?? "";
+    const prioridad = tarea.prioridad || "Media";
+    const claseTag = obtenerClasePrioridad(prioridad);
+
+    li.innerHTML = `
+        <input type="checkbox" id="${checkboxId}" class="todo-checkbox" ${completada ? "checked" : ""}>
+        <label for="${checkboxId}" class="todo-label">
+            <div class="todo-left">
+                <span class="custom-check">
+                    <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span class="task-text"></span>
+            </div>
+            <span class="task-tag ${claseTag}"></span>
+        </label>
+        <button type="button" class="todo-delete-btn" aria-label="Eliminar tarea">✕</button>
+    `;
+
+    // Asignar texto con textContent evita inyección HTML
+    li.querySelector(".task-text").textContent = titulo;
+    li.querySelector(".task-tag").textContent = prioridad;
+
+    // PATCH /api/tareas/<id>/estado
+    const checkbox = li.querySelector(".todo-checkbox");
+    checkbox.addEventListener("change", async () => {
+        await cambiarEstadoTarea(tarea.id);
+    });
+
+    // DELETE /api/tareas/<id>
+    const deleteBtn = li.querySelector(".todo-delete-btn");
+    deleteBtn.addEventListener("click", async () => {
+        await eliminarTarea(tarea.id);
+    });
+
+    return li;
+}
+
+async function cargarTareas(filtro = "todas") {
+    try {
+        const respuesta = await fetch(`${API_URL}?filtro=${encodeURIComponent(filtro)}`);
+        if (!respuesta.ok) {
+            throw new Error("No se pudieron cargar las tareas");
+        }
+        const tareas = await respuesta.json();
+
+        listaEl.innerHTML = "";
+        for (const tarea of tareas) {
+            listaEl.appendChild(crearElementoTarea(tarea));
+        }
+        actualizarContador(tareas);
+    } catch (error) {
+        console.error("Error al obtener tareas:", error);
+    }
+}
+
+async function agregarTarea() {
+    const titulo = inputEl.value.trim();
+    if (!titulo) {
+        inputEl.focus();
+        return;
+    }
+
+    const payload = {
+        titulo: titulo,
+        descripcion: "",
+        prioridad: prioridadEl ? prioridadEl.value : "Media"
+    };
+
+    try {
+        const respuesta = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        if (!respuesta.ok) {
+            const errorData = await respuesta.json().catch(() => ({}));
+            console.error("Error al crear tarea:", errorData.error || respuesta.statusText);
+            return;
+        }
+
+        inputEl.value = "";
+        await cargarTareas();
+    } catch (error) {
+        console.error("Error de red al crear tarea:", error);
+    }
+}
+
+async function cambiarEstadoTarea(idTarea) {
+    try {
+        const respuesta = await fetch(`${API_URL}/${idTarea}/estado`, {
+            method: "PATCH"
+        });
+        if (!respuesta.ok) {
+            throw new Error("No se pudo cambiar el estado");
+        }
+        await cargarTareas();
+    } catch (error) {
+        console.error("Error al actualizar estado:", error);
+    }
+}
+
+async function eliminarTarea(idTarea) {
+    try {
+        const respuesta = await fetch(`${API_URL}/${idTarea}`, {
+            method: "DELETE"
+        });
+        if (!respuesta.ok) {
+            throw new Error("No se pudo eliminar la tarea");
+        }
+        await cargarTareas();
+    } catch (error) {
+        console.error("Error al eliminar tarea:", error);
+    }
+}
+
+addBtnEl.addEventListener("click", agregarTarea);
+inputEl.addEventListener("keydown", (evento) => {
+    if (evento.key === "Enter") {
+        agregarTarea();
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    cargarTareas();
+});

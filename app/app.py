@@ -1,5 +1,8 @@
 from flask import Flask, jsonify, render_template, request, url_for
+
 import sqlite3
+import listadetareas
+
 from pathlib import Path
 
 #Librerias para el temporizador :)
@@ -213,6 +216,79 @@ def music_navigate():
         "index": new_index,
         "song": songs[new_index]
     })
+
+
+
+
+
+#To-do list
+
+
+
+#Metodos para editar y gestionar tareas
+
+# 2. API: Obtener tareas (GET) -> /api/tareas o /api/tareas?filtro=pendientes
+@app.route("/api/tareas", methods=["GET"])
+def api_obtener_tareas():
+    filtro = request.args.get("filtro", "todas")
+    tareas = listadetareas.obtener_tareas(filtro)
+    return jsonify(tareas), 200
+
+
+# 3. API: Crear una tarea nueva (POST) -> /api/tareas
+@app.route("/api/tareas", methods=["POST"])
+def api_agregar_tarea():
+    datos = request.get_json()
+    
+    if not datos or not datos.get("titulo"):
+        return jsonify({"error": "El título es obligatorio"}), 400
+
+    nueva = listadetareas.agregar_tarea(
+        titulo=datos["titulo"],
+        descripcion=datos.get("descripcion", ""),
+        prioridad=datos.get("prioridad", "Media")
+    )
+    return jsonify(nueva), 201
+
+
+# 4. API: Marcar como completada o pendiente (PATCH) -> /api/tareas/1/estado
+@app.route("/api/tareas/<int:id_tarea>/estado", methods=["PATCH"])
+def api_cambiar_estado(id_tarea):
+    tarea_actualizada = listadetareas.cambiar_estado_tarea(id_tarea)
+    if tarea_actualizada is None:
+        return jsonify({"error": "Tarea no encontrada"}), 404
+    return jsonify(tarea_actualizada), 200
+
+
+# 5. API: Editar texto, descripción o prioridad (PUT) -> /api/tareas/1
+@app.route("/api/tareas/<int:id_tarea>", methods=["PUT"])
+def api_editar_tarea(id_tarea):
+    datos = request.get_json() or {}
+    tarea_editada = listadetareas.editar_tarea(
+        id_tarea=id_tarea,
+        nuevo_titulo=datos.get("titulo"),
+        nueva_descripcion=datos.get("descripcion"),
+        nueva_prioridad=datos.get("prioridad")
+    )
+    if tarea_editada is None:
+        return jsonify({"error": "Tarea no encontrada"}), 404
+    return jsonify(tarea_editada), 200
+
+
+# 6. API: Eliminar una tarea (DELETE) -> /api/tareas/1
+@app.route("/api/tareas/<int:id_tarea>", methods=["DELETE"])
+def api_eliminar_tarea(id_tarea):
+    eliminada = listadetareas.eliminar_tarea(id_tarea)
+    if not eliminada:
+        return jsonify({"error": "Tarea no encontrada"}), 404
+    return jsonify({"mensaje": "Tarea eliminada correctamente"}), 200
+
+
+
+
+#API Clima
+
+
 
 
 
