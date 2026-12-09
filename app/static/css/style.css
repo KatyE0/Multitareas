@@ -300,110 +300,140 @@ h1 {
 /* °°°°°°°°°°°° Estilos tareas °°°°°°°°°°°° */
 
 
- /* =========================================
-           TARJETA 2: MÓDULO DE LISTA DE TAREAS
-           ========================================= */
-        .todo-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-lg);
-            padding: 2rem;
-            box-shadow: var(--shadow-soft);
-            display: flex;
-            flex-direction: column;
-        }
+.todo-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
 
-        .todo-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
 
-        .todo-title-group h2 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
+.todo-title-group h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
 
-        .todo-subtitle {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
+.todo-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
 
-        .task-badge {
-            background-color: var(--accent-light);
-            color: var(--accent-blue);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 0.35rem 0.8rem;
-            border-radius: 999px;
-        }
+.task-badge {
+  background-color: var(--accent-light);
+  color: var(--accent-blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
 
-        /* Campo de entrada visual y botón de añadir */
-        .todo-input-group {
-            display: flex;
-            gap: 0.65rem;
-            margin-bottom: 1.5rem;
-        }
+/* Campo de entrada visual y botón de añadir */
 
-        .todo-input {
-            flex: 1;
-            background-color: var(--bg-body);
-            border: 1.5px solid transparent;
-            border-radius: var(--radius-md);
-            padding: 0.8rem 1rem;
-            font-family: inherit;
-            font-size: 0.92rem;
-            color: var(--text-primary);
-            outline: none;
-            transition: all 0.2s ease;
-        }
+.todo-input-group {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
 
-        .todo-input::placeholder {
-            color: var(--text-muted);
-        }
+.todo-input {
+  flex: 1;
+  background-color: var(--bg-body);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: all 0.2s ease;
+}
 
-        .todo-input:focus {
-            border-color: var(--accent-blue);
-            background-color: var(--bg-card);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
-        }
+.todo-input::placeholder {
+  color: var(--text-muted);
+}
 
-        .todo-add-btn {
-            background-color: var(--accent-blue);
-            color: #ffffff;
-            border: none;
-            border-radius: var(--radius-md);
-            padding: 0 1.25rem;
-            font-family: inherit;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: background-color 0.2s ease, transform 0.1s ease;
-        }
+.todo-input:focus {
+  border-color: var(--accent-blue);
+  background-color: var(--bg-card);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
 
-        .todo-add-btn:hover {
-            background-color: var(--accent-blue-hover);
-        }
+.todo-add-btn {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0 1.25rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
 
-        .todo-add-btn:active {
-            transform: scale(0.97);
-        }
+.todo-add-btn:hover {
+  background-color: var(--accent-blue-hover);
+}
 
-        /* Lista de tareas */
-        .todo-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
+.todo-add-btn:active {
+  transform: scale(0.97);
+}
+
+  /* Lista de tareas */
+
+.list-contenedor {
+  /* background-color: red; */
+  background-color: var(--color-secondary);
+  max-height:25vh;
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-delete-btn {
+  height: 25px;
+  border-radius: var(--radius-sm);
+}
+
+.view-task{
+  margin: 0;
+}
+.list-contenedor {
+    /* Mantiene el contenedor dentro de un tamaño fijo */
+    width: 75vw;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Espaciado interno para que el scrollbar no pegue a los elementos */
+    padding-right: 6px;
+    margin-top: 12px;
+    scroll-behavior: smooth;
+}
+
 
         .todo-item {
             position: relative;
+            display: flex;
+            /* flex-direction: row-reverse; */
+            justify-content: space-around;
+
+            
         }
 
         /* Ocultamos el checkbox nativo pero lo mantenemos accesible */

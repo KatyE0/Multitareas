@@ -129,38 +129,42 @@
     <main class="main-area" >
     
         <!-- To-do lsit -->
-        <section class="view " id="view-tasks" >
+    <!--    <section class="view " id="view-tasks" >
             <h2 class="">LIsta de tareas</h2>
-            <div>
-                <article class="todo-card" aria-label="Lista de tareas pendientes">
-    <div class="todo-header">
-        <div class="todo-title-group">
-            <h2>Tareas de Hoy</h2>
-            <p class="todo-subtitle">Haz clic en una tarea para marcarla</p>
+            <div> -->
+    <section class="view view-task" id="view-tasks" aria-label="Lista de tareas pendientes">
+            <div class="todo-header">
+            <div class="todo-title-group">
+                <h2>Tareas de Hoy</h2>
+                <p class="todo-subtitle">Haz clic en una tarea para marcarla</p>
+            </div>
+            <span class="task-badge">0 pendientes</span>
         </div>
-        <span class="task-badge">0 pendientes</span>
-    </div>
 
-    <!-- Barra de entrada -->
-    <div class="todo-input-group">
-        <input type="text" class="todo-input" placeholder="Escribir una nueva tarea..." aria-label="Nueva tarea">
-        <select class="todo-priority" aria-label="Prioridad">
-            <option value="Media" selected>Media</option>
-            <option value="Alta">Alta</option>
-            <option value="Baja">Baja</option>
-        </select>
-        <button type="button" class="todo-add-btn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            <span>Añadir</span>
-        </button>
-    </div>
+        <!-- Barra de entrada -->
+        <div class="todo-input-group">
+            <input type="text" class="todo-input" placeholder="Escribir una nueva tarea..." aria-label="Nueva tarea">
+            <select class="todo-priority" aria-label="Prioridad">
+                <option value="Media" selected>Media</option>
+                <option value="Alta">Alta</option>
+                <option value="Baja">Baja</option>
+            </select>
+            <button type="button" class="todo-add-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Añadir</span>
+            </button>
+        </div>
 
-    <!-- La lista se llena dinámicamente desde /api/tareas -->
-    <ul class="todo-list"></ul>
-</article>
+        <!-- La lista se llena dinámicamente desde /api/tareas -->
+        <div class="list-contenedor">
+            <ul class="todo-list"></ul>
+        </div>
+            
+    </section>
+    <!--
             <div>
                     tareas ventana :)
                 </div>
@@ -171,7 +175,7 @@
                 </div>
             </div>
         </section>
-
+-->
         <!-- Temporizador -->
         <section class="view active podomoro" id="view-pomodoro" hidden>
             <div class="reloj-circulo">
@@ -184,7 +188,7 @@
                 <button type="button" class="btn-accion">Pomodoro (25 min)</button>
                 <button type="button" class="btn-accion" >Desacanso corto</button>
                 <button type="button" class="btn-accion" >Desacanso largo</button>
-                <a href="https://youtu.be/mEJ_jxFJU_0?si=PRj9UDish7FMwYQF" target="_blank" class="link-button" rel="noopener noreferrer">Estresado???, Clickeame!!</a>
+                <a href="https://youtu.be/mEJ_jxFJU_0?si=PRj9UDish7FMwYQF" target="_blank" class="link-button" rel="noopener noreferrer">Estresado???, Clickeame!!!</a>
                 <a href="https://iep.edu.es/que-es-el-metodo-pomodoro/" target="_blank" class="link-button" target="_blank" rel="noopener noreferrer">¿Qué es un podomoro?</a>
             </div>
         </section>
